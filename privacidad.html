@@ -16,15 +16,16 @@
 
     <main class="doc">
       <h1>Política de privacidad</h1>
-      <p class="updated">Última actualización: 16 de octubre de 2026</p>
+      <p class="updated">Última actualización: 14 de diciembre de 2026</p>
 
       <p>DoggyDoc es una aplicación gratuita para Android que te ayuda a llevar la ficha, el historial médico y los medicamentos de tus mascotas. Esta política explica qué información usa la app y qué hace con ella.</p>
 
       <h2>Resumen</h2>
       <ul>
-        <li>DoggyDoc no tiene servidores propios: la información que registras se guarda en tu teléfono.</li>
+        <li>La información de tus mascotas, gastos y alimento se guarda en tu teléfono.</li>
         <li>Si inicias sesión con Google, se guarda además una copia en <b>tu propio</b> Google Drive.</li>
-        <li>No vendemos, compartimos ni analizamos tus datos. No hay publicidad ni herramientas de seguimiento.</li>
+        <li>Solo si publicas un reporte de mascota perdida o encontrada, los datos de ese reporte se guardan en un servidor para que otros usuarios puedan verlo.</li>
+        <li>No vendemos ni analizamos tus datos. No hay herramientas de seguimiento.</li>
       </ul>
 
       <h2>Información que guardas en la app</h2>
@@ -40,11 +41,24 @@
       </ul>
       <p>El uso que DoggyDoc hace de la información recibida de las API de Google cumple con la <a href="https://developers.google.com/terms/api-services-user-data-policy">Política de datos del usuario de los servicios de API de Google</a>, incluidos los requisitos de Uso limitado.</p>
 
+      <h2>Comunidad de mascotas perdidas y encontradas (opcional)</h2>
+      <p>Si publicas un reporte en el mapa de la comunidad:</p>
+      <ul>
+        <li>Se guardan en Google Firebase (Cloud Firestore) los datos que escribes en el reporte: tipo (perdida o encontrada), foto, nombre, especie, raza, color, sexo, señas, fecha, referencia del lugar, el punto que marcas en el mapa, el nombre y el número de contacto que indicas y la recompensa, si la hay.</li>
+        <li><b>Estos datos son públicos:</b> cualquier persona con la app o con el enlace del reporte puede verlos. Por eso te recomendamos usar un número que estés dispuesto a compartir.</li>
+        <li>Para saber quién creó cada reporte se usa un identificador anónimo de Firebase Authentication. No se asocia a tu correo ni a tu cuenta de Google.</li>
+        <li>El reporte se muestra durante 60 días (o 10 días después de marcar que la mascota volvió a casa). Puedes editarlo o borrarlo en cualquier momento desde la app.</li>
+        <li>Los reportes que reciben varias denuncias se ocultan.</li>
+        <li>Si solo creas el cartel sin publicarlo en el mapa, el reporte se queda únicamente en tu teléfono.</li>
+      </ul>
+
       <h2>Ubicación (opcional)</h2>
       <p>Solo si usas la sección “Cerca de ti” y tocas “Usar mi ubicación”, la app obtiene tu ubicación aproximada para buscar veterinarias, parques y lugares pet friendly a tu alrededor.</p>
       <ul>
         <li>Tus coordenadas se envían únicamente a servicios públicos de búsqueda de OpenStreetMap (Photon de komoot y Overpass API) para hacer la búsqueda. No incluyen tu nombre, correo ni datos de tus mascotas.</li>
-        <li>La ubicación no se guarda en el teléfono, en tu Google Drive ni en ningún servidor del desarrollador.</li>
+        <li>Para mostrar los reportes de la comunidad, la app consulta los de tu zona. Tu ubicación no se envía ni se guarda: solo se usa en el teléfono para calcular la distancia.</li>
+        <li>Los mapas se cargan desde OpenStreetMap, que recibe la zona del mapa que estás viendo.</li>
+        <li>Tu ubicación no se guarda, salvo el punto que tú marques en un reporte que decidas publicar.</li>
         <li>Si tocas “Cómo llegar” o “Ver en Google Maps”, se abre la app de Google Maps, que se rige por la política de privacidad de Google.</li>
       </ul>
 
@@ -56,14 +70,15 @@
         <li><b>Notificaciones y alarmas exactas:</b> para avisarte a la hora de cada dosis.</li>
         <li><b>Inicio del teléfono:</b> para volver a programar los avisos si reinicias el celular.</li>
         <li><b>Fotos:</b> solo cuando tú eliges una imagen para la mascota o para una atención médica.</li>
-        <li><b>Ubicación:</b> solo cuando buscas lugares cercanos.</li>
-        <li><b>Internet:</b> para iniciar sesión con Google, sincronizar con tu Drive y buscar lugares cercanos.</li>
+        <li><b>Ubicación:</b> solo cuando buscas lugares cercanos o usas el mapa de mascotas perdidas.</li>
+        <li><b>Internet:</b> para iniciar sesión con Google, sincronizar con tu Drive, buscar lugares cercanos y usar la comunidad de mascotas perdidas.</li>
       </ul>
 
       <h2>Cómo borrar tus datos</h2>
       <ul>
         <li>Puedes eliminar mascotas y registros desde la app, o desinstalarla para borrar todo lo guardado en el teléfono.</li>
         <li>Para borrar la copia en la nube, elimina la carpeta “DoggyDoc” de tu Google Drive.</li>
+        <li>Para borrar un reporte de la comunidad, ábrelo en la app y toca “Borrar reporte”. Si ya no tienes acceso a la app, escríbenos al correo de contacto y lo eliminaremos.</li>
         <li>Puedes quitar el acceso de la app a tu cuenta en <a href="https://myaccount.google.com/permissions">myaccount.google.com/permissions</a>.</li>
       </ul>
 

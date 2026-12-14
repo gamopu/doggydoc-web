@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mascota perdida · DoggyDoc</title>
+  <meta name="description" content="Ayuda a que esta mascota vuelva a casa. Reporte de la comunidad DoggyDoc.">
+  <meta property="og:title" content="Ayuda a que esta mascota vuelva a casa">
+  <meta property="og:description" content="Reporte de mascota perdida o encontrada en la comunidad DoggyDoc.">
+  <meta property="og:image" content="https://gamopu.github.io/doggydoc-web/hero.png">
+  <link rel="icon" href="icon.png">
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .rep { max-width: 560px; margin: 0 auto 40px; }
+    .rep-photo { position: relative; border-radius: var(--r); overflow: hidden; background: var(--soft); }
+    .rep-photo img { width: 100%; max-height: 460px; object-fit: cover; display: block; }
+    .rep-photo .ph { height: 220px; display: grid; place-items: center; font-size: 90px; }
+    .badge { position: absolute; top: 12px; left: 12px; color: #fff; font-weight: 800; padding: 6px 14px; border-radius: 99px; font-size: 15px; }
+    .rep h1 { margin: 16px 0 0; font-size: 32px; line-height: 1.15; }
+    .rep .sub { color: var(--ink-2); margin: 4px 0 14px; }
+    .rep dl { margin: 0; border: 1px solid var(--line); border-radius: var(--r); padding: 4px 16px; }
+    .rep dl div { display: flex; justify-content: space-between; gap: 14px; padding: 10px 0; border-bottom: 1px solid var(--line); }
+    .rep dl div:last-child { border-bottom: 0; }
+    .rep dt { color: var(--ink-2); }
+    .rep dd { margin: 0; text-align: right; font-weight: 600; }
+    .acts { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 16px 0; }
+    .acts .btn { justify-content: center; }
+    .btn.wa { background: #25D366; color: #fff; }
+    .btn.alt { background: var(--blue-soft); color: var(--ink); }
+    .map { width: 100%; height: 260px; border: 0; border-radius: var(--r); }
+    .warn { background: #FFF4D6; color: #5A4300; border-radius: 14px; padding: 12px 14px; font-size: 15px; margin: 14px 0; }
+    .ok { background: #E2F3E6; color: #1E5A2E; border-radius: 14px; padding: 12px 14px; margin: 14px 0; }
+    .app { text-align: center; background: var(--soft); border-radius: var(--r); padding: 20px; margin-top: 22px; }
+    .app img { width: 56px; height: 56px; border-radius: 14px; }
+    .msg { text-align: center; color: var(--ink-2); padding: 60px 0; }
+    @media (prefers-color-scheme: dark) { .warn { background: #3B3115; color: #F3DE9B; } .ok { background: #1D3524; color: #A9E2B8; } }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="top">
+      <a class="brand" href="./"><img src="icon.png" alt=""> DoggyDoc</a>
+      <nav><a href="./">Descargar la app</a></nav>
+    </header>
+    <main class="rep" id="app"><p class="msg">Cargando reporte…</p></main>
+    <footer><a href="./">DoggyDoc</a> · App gratuita para el cuidado de tus mascotas · <a href="privacidad.html">Privacidad</a></footer>
+  </div>
+<script>
+(async function () {
+  const el = document.getElementById('app');
+  const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+  const fail = (t) => { el.innerHTML = '<p class="msg">' + t + '</p><div class="app"><img src="icon.png" alt=""><p><b>DoggyDoc</b> ayuda a encontrar mascotas perdidas y a cuidar su salud.</p><a class="btn" href="./">Descargar gratis</a></div>'; };
+  const id = new URLSearchParams(location.search).get('id');
+  if (!id || !/^[A-Za-z0-9_-]{1,64}$/.test(id)) return fail('Este enlace no es válido.');
+  let cfg;
+  try { cfg = (await (await fetch('config.json', { cache: 'no-store' })).json()).community; } catch (e) {}
+  if (!cfg || !cfg.apiKey || !cfg.projectId) return fail('La comunidad aún no está disponible.');
+  const val = (v) => !v ? null : 'stringValue' in v ? v.stringValue : 'integerValue' in v ? Number(v.integerValue) : 'doubleValue' in v ? v.doubleValue : null;
+  let r;
+  try {
+    const res = await fetch('https://firestore.googleapis.com/v1/projects/' + encodeURIComponent(cfg.projectId) + '/databases/(default)/documents/reports/' + id + '?key=' + encodeURIComponent(cfg.apiKey));
+    if (res.status === 404) return fail('Este reporte ya no existe. ¡Ojalá sea porque la mascota volvió a casa!');
+    if (!res.ok) throw new Error();
+    const doc = await res.json();
+    r = {};
+    for (const k in doc.fields) r[k] = val(doc.fields[k]);
+  } catch (e) { return fail('No se pudo cargar el reporte. Revisa tu conexión.'); }
+
+  const reunited = r.status === 'reunited';
+  const kind = reunited ? { t: '¡Ya está en casa!', b: '🟢 Reencontrado', c: '#2E7D32' } : r.type === 'lost' ? { t: 'Se busca', b: '🔴 Perdido', c: '#C62828' } : { t: '¿Es tuyo?', b: '🔵 Encontrado', c: '#1565C0' };
+  const sp = { perro: 'Perro', gato: 'Gato' }[r.species] || 'Mascota';
+  const desc = [r.breed || sp, r.color, r.sex === 'macho' ? 'Macho' : r.sex === 'hembra' ? 'Hembra' : ''].filter(Boolean).join(' · ');
+  const date = r.seenDate ? r.seenDate.split('-').reverse().join('/') : '';
+  let phone = String(r.phone || '').replace(/\D/g, '');
+  const wa = phone.length === 9 && phone[0] === '9' ? '51' + phone : phone;
+  const title = (r.name ? r.name : desc);
+  document.title = kind.t + ' ' + title + ' · DoggyDoc';
+  const photo = r.photo || r.thumb;
+  const lat = Number(r.lat), lon = Number(r.lon), d = 0.006;
+  const greet = encodeURIComponent('Hola' + (r.contactName ? ' ' + r.contactName : '') + ', vi tu reporte de ' + (r.name || 'la mascota') + ' en DoggyDoc.');
+  const safePhoto = /^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(photo || '') ? photo : '';
+  el.innerHTML =
+    '<div class="rep-photo">' + (safePhoto ? '<img src="' + safePhoto + '" alt="Foto de la mascota">' : '<div class="ph">' + (r.species === 'gato' ? '🐱' : '🐶') + '</div>') +
+    '<span class="badge" style="background:' + kind.c + '">' + kind.b + '</span></div>' +
+    '<h1>' + esc(kind.t) + (/[?!]$/.test(kind.t) ? ' ' : ': ') + esc(title) + '</h1><p class="sub">' + esc(r.name ? desc : sp) + '</p>' +
+    (reunited ? '<div class="ok"><b>🎉 ¡Volvió a casa!</b>' + (r.foundNote ? '<br>' + esc(r.foundNote) : '') + '<br>Gracias a todos los que compartieron.</div>' : '') +
+    '<dl>' +
+      '<div><dt>' + (r.type === 'lost' ? 'Se perdió' : 'Encontrado') + '</dt><dd>' + esc(date || '—') + '</dd></div>' +
+      '<div><dt>Lugar</dt><dd>' + esc(r.place || '—') + '</dd></div>' +
+      (r.details ? '<div><dt>Señas</dt><dd>' + esc(r.details) + '</dd></div>' : '') +
+      (r.reward && r.type === 'lost' && !reunited ? '<div><dt>Recompensa</dt><dd>🎁 ' + esc(r.reward) + '</dd></div>' : '') +
+      (phone && !reunited ? '<div><dt>Contacto</dt><dd>' + esc([r.contactName, r.phone].filter(Boolean).join(' · ')) + '</dd></div>' : '') +
+    '</dl>' +
+    (phone && !reunited ? '<div class="acts"><a class="btn wa" href="https://wa.me/' + wa + '?text=' + greet + '">💬 WhatsApp</a><a class="btn alt" href="tel:' + esc(phone) + '">📞 Llamar</a></div>' : '') +
+    (Number.isFinite(lat) && Number.isFinite(lon) ?
+      '<iframe class="map" loading="lazy" title="Ubicación" src="https://www.openstreetmap.org/export/embed.html?bbox=' + (lon - d) + '%2C' + (lat - d) + '%2C' + (lon + d) + '%2C' + (lat + d) + '&layer=mapnik&marker=' + lat + '%2C' + lon + '"></iframe>' +
+      '<p><a href="https://www.google.com/maps/search/?api=1&query=' + lat + ',' + lon + '">Abrir en Google Maps</a></p>' : '') +
+    (!reunited ? '<div class="warn">⚠️ Nunca deposites dinero por adelantado. Si alguien dice tener a la mascota, pide una foto o videollamada y reúnanse en un lugar público.</div>' : '') +
+    '<div class="app"><img src="icon.png" alt=""><p><b>¿Tienes mascotas?</b><br>Con DoggyDoc ves las mascotas perdidas cerca de ti, creas carteles en segundos y llevas su historial médico y sus vacunas. Es gratis.</p><a class="btn" href="./">Descargar DoggyDoc</a></div>';
+})();
+</script>
+</body>
+</html>
