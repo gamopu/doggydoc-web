@@ -67,7 +67,7 @@
   } catch (e) { return fail('No se pudo cargar el reporte. Revisa tu conexión.'); }
 
   const reunited = r.status === 'reunited';
-  const kind = reunited ? { t: '¡Ya está en casa!', b: '🟢 Reencontrado', c: '#2E7D32' } : r.type === 'lost' ? { t: 'Se busca', b: '🔴 Perdido', c: '#C62828' } : { t: '¿Es tuyo?', b: '🔵 Encontrado', c: '#1565C0' };
+  const kind = reunited ? { t: '¡Ya está en casa!', b: '🟢 Reencontrado', c: '#2E7D32' } : r.type === 'lost' ? { t: 'Se busca', b: '🔴 Perdido', c: '#C62828' } : { t: '¿Lo conoces?', b: '🔵 Encontrado', c: '#1565C0' };
   const sp = { perro: 'Perro', gato: 'Gato' }[r.species] || 'Mascota';
   const desc = [r.breed || sp, r.color, r.sex === 'macho' ? 'Macho' : r.sex === 'hembra' ? 'Hembra' : ''].filter(Boolean).join(' · ');
   const date = r.seenDate ? r.seenDate.split('-').reverse().join('/') : '';
